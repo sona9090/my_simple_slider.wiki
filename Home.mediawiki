@@ -16,16 +16,14 @@ where slider is an element.
 
 
 sliderData is an **object** which contains the slider parameters. For example:
+`
+let sliderData = {
+  sliderContent: sliderContent,
+  slidesToShow: 3,
+  gap: 15
+};
 
-_let sliderData = {_
-
-_sliderContent: sliderContent,_
-
-_slidesToShow: 3,_
-
-_gap: 15_
-
-_};_
+`
 
 
 
@@ -33,19 +31,32 @@ _};_
 
 For example:
 
-_let sliderContent = `_
-  _<div class="slider_wrapper">_
-    _${data_
-      _.map((item, key) => {_
-        _return `_
-    _<a href="${item.link}" class="slide">_
-      _<img src="images_slider/${key + 1}.jpg" />_
-    _</a>_
-  _`;_
-      _})_
-      _.join("\n")}_
-  _</div>_
-_`;_
+let sliderContent = `
+
+  <div class="slider_wrapper">
+
+    ${data
+
+      .map((item, key) => {
+
+        return `
+
+    <a href="${item.link}" class="slide">
+
+      <img src="images_slider/${key + 1}.jpg" />
+
+    </a>
+
+  `;
+
+      })
+
+      .join("\n")}
+
+  </div>
+
+`;
+
 
 
 **slidesToShow** - is the quantity of slides to be displayed, type: Number.
